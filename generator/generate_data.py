@@ -1656,7 +1656,7 @@ SELECT
   t.amount_jpy AS ticket_amount_jpy,
   CASE WHEN EXISTS (
     SELECT 1 FROM ext_admission_logs a
-    WHERE a.ticket_id = CASE WHEN r.parent_ticket_id IS NOT NULL AND r.parent_ticket_id <> '' THEN r.parent_ticket_id ELSE r.ticket_id END
+    WHERE a.ticket_id = COALESCE(r.parent_ticket_id, r.ticket_id)
       AND a.festival_date = '2026-08-09'
       AND a.result_code = 'SUCCESS'
   ) THEN 1 ELSE 0 END AS day3_admitted_flag
